@@ -380,7 +380,8 @@ li i {
     animation: none !important;
 }
 
-a {
+a,
+.cert-text {
     color: #000000;
     font-weight: 700;
     text-decoration: none;
