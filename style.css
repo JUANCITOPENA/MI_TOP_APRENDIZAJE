@@ -1,31 +1,66 @@
+/* ==========================================================================
+   ⚡ NEO-BRUTALIST DEVELOPER-FIRST UI DESIGN SYSTEM (v1.0)
+   High-Contrast WCAG AAA · Hard Outlines · Block Shadows · Zero Blur
+   ========================================================================== */
+
+:root {
+    --nb-bg: #F4F4F0;
+    --nb-surface: #FFFFFF;
+    --nb-ink: #000000;
+    --nb-ink-alt: #111827;
+    --nb-dark: #0D1117;
+    --nb-yellow: #FFE600;
+    --nb-cyan: #00F0FF;
+    --nb-green: #4ADE80;
+    --nb-red: #DC2626;
+    --nb-blue: #1D4ED8;
+    --nb-border: 3px solid #000000;
+    --nb-border-sm: 2px solid #000000;
+    --nb-shadow: 6px 6px 0px #000000;
+    --nb-shadow-sm: 4px 4px 0px #000000;
+    --nb-shadow-xs: 3px 3px 0px #000000;
+    --nb-font-sans: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --nb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f5f6fa;
-    padding: 2rem;
-    text-align: center; /* Asegura que todo el texto en el body esté centrado */
+    font-family: var(--nb-font-sans);
+    background-color: var(--nb-bg);
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--nb-ink);
+    padding: 2rem 1.25rem;
+    line-height: 1.55;
 }
 
+/* Contenedor Principal */
 .container {
-    max-width: 1000px;
+    max-width: 1040px;
     margin: 0 auto;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background: var(--nb-surface);
+    border: var(--nb-border);
+    box-shadow: 8px 8px 0px #000000;
     padding: 2rem;
-    text-align: left; /* Alineación del texto a la izquierda dentro del contenedor */
+    text-align: left;
 }
 
-/* Estilos para el jumbotron */
+/* ==========================================================================
+   JUMBOTRON / HERO AVATAR
+   ========================================================================== */
 .jumbotron {
     width: 100%;
-    height: 200px; /* Ajusta según el tamaño que desees */
-    background-color: #f0f0f0;
+    padding: 2rem 1rem;
+    background-color: var(--nb-yellow);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -33,215 +68,36 @@ body {
 }
 
 .image-container {
-    max-width: 150px;
-    max-height: 150px;
-    opacity: 0;
-    transform: scale(0.8);
-    animation: fadeIn 1.5s ease-in-out forwards, heartbeat 1.5s ease-in-out infinite;
+    width: 148px;
+    height: 148px;
 }
 
 .img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
-    border-radius: 50%;  /* Borde redondeado circular */
-    border: #b4e7dd 5px solid;
-    background-color: #f1ea5f;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    background-color: var(--nb-surface);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Efecto de aparición suave */
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
+.img:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px #000000;
 }
 
-/* Efecto de latidos suaves */
-@keyframes heartbeat {
-    0% {
-        transform: scale(1);
-    }
-    25% {
-        transform: scale(1.05);
-    }
-    50% {
-        transform: scale(1);
-    }
-    75% {
-        transform: scale(1.05);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-/* Estilo para el acordeón */
-.accordion {
-    background-color: #fff;
-    color: #333;
-    cursor: pointer;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    padding: 1rem;
-    transition: 0.4s;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.accordion:hover {
-    background-color: #f8f9fe;
-}
-
-.accordion.active {
-    background-color: #f1f2f6;
-}
-
-.panel {
-    padding: 0 1rem;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-}
-
-.panel.show {
-    max-height: 2000px;
-    padding: 1rem;
-}
-
-h2 {
-    margin: 0;
-    font-size: 1.5rem;
-    color: #2d3436;
-}
-
-/* Reducir tamaño de fuente para dispositivos pequeños */
-p {
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 1rem 0;
-}
-
-/* Estilo de listas */
-ul {
-    list-style: none;
-    padding: 1rem;
-}
-
-li {
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-/* Enlaces */
-a {
-    color: #2d3436;
-    text-decoration: none;
-    transition: color 0.3s;
-    flex: 1;
-}
-
-a:hover {
-    color: #0984e3;
-}
-
-.fa-spin {
-    animation: fa-spin 3s infinite linear;
-}
-
-@keyframes fa-spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* Media queries para dispositivos pequeños y tabletas */
-@media (max-width: 768px) {
-    body {
-        padding: 1rem;
-    }
-
-    .container {
-        padding: 1rem;
-    }
-
-    h2 {
-        font-size: 1.2rem;
-    }
-
-    p {
-        font-size: 0.9rem; /* Reducir el tamaño de los párrafos en dispositivos pequeños */
-        line-height: 1.4;
-    }
-
-    li {
-        font-size: 0.9rem;
-    }
-
-    .jumbotron {
-        height: 150px; /* Ajusta la altura del jumbotron en pantallas pequeñas */
-    }
-
-    .image-container {
-        max-width: 120px;
-        max-height: 120px;
-    }
-}
-
-/* Media queries para dispositivos móviles */
-@media (max-width: 480px) {
-    body {
-        padding: 0.5rem;
-    }
-
-    .container {
-        padding: 1rem;
-    }
-
-    h2 {
-        font-size: 1rem;
-    }
-
-    p {
-        font-size: 0.85rem; /* Aún más pequeño en pantallas muy pequeñas */
-        line-height: 1.3;
-    }
-
-    li {
-        font-size: 0.8rem;
-    }
-
-    .image-container {
-        max-width: 100px;
-        max-height: 100px;
-    }
-}
-
-
-/* Tarjeta de Presentación Profesional */
+/* ==========================================================================
+   TARJETA DE PRESENTACIÓN PROFESIONAL
+   ========================================================================== */
 .profile-intro-card {
-    background: #f8fafc;
-    border: 2px solid #0f172a;
-    border-radius: 10px;
-    box-shadow: 4px 4px 0px #0f172a;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.75rem;
-    color: #0f172a;
-    line-height: 1.65;
+    background: var(--nb-surface);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    color: var(--nb-ink);
 }
 
 .profile-intro-header {
@@ -249,82 +105,179 @@ a:hover {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-bottom: 1rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid #cbd5e1;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 3px solid #000000;
 }
 
 .profile-name {
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 0.65rem;
+    color: var(--nb-ink);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
 }
 
 .profile-badges {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.6rem;
 }
 
 .role-badge {
     display: inline-block;
-    padding: 0.28rem 0.7rem;
+    font-family: var(--nb-font-mono);
+    padding: 0.35rem 0.8rem;
     font-size: 0.8rem;
-    font-weight: 700;
-    border-radius: 6px;
-    letter-spacing: 0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000;
 }
 
 .badge-dark {
     background-color: #000000;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .badge-danger {
-    background-color: #da291c;
-    color: #ffffff;
+    background-color: var(--nb-red);
+    color: #FFFFFF;
 }
 
 .badge-primary {
-    background-color: #0d6efd;
-    color: #ffffff;
+    background-color: var(--nb-blue);
+    color: #FFFFFF;
 }
 
 .badge-warning {
-    background-color: #ffc107;
+    background-color: var(--nb-yellow);
     color: #000000;
 }
 
 .profile-intro-card p {
-    margin-bottom: 0.75rem;
-    font-size: 0.96rem;
-    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--nb-ink);
+    margin: 0.85rem 0;
 }
 
-.profile-intro-card p:last-child {
-    margin-bottom: 0;
+.profile-intro-card strong {
+    font-weight: 800;
+    color: var(--nb-ink);
 }
 
 .profile-sectors {
-    background: #ffffff;
-    border-left: 4px solid #0d6efd;
-    padding: 0.65rem 0.9rem;
-    border-radius: 6px;
-    margin-top: 0.9rem;
-    font-size: 0.92rem;
+    margin-top: 1.25rem !important;
+    padding: 0.85rem 1rem;
+    background-color: var(--nb-cyan);
+    border: 2px solid #000000;
+    box-shadow: var(--nb-shadow-xs);
+    font-family: var(--nb-font-mono);
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
 }
 
+/* ==========================================================================
+   ACORDEONES NEO-BRUTALISTAS
+   ========================================================================== */
+.accordion {
+    background-color: var(--nb-surface);
+    color: var(--nb-ink);
+    cursor: pointer;
+    width: 100%;
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-sm);
+    text-align: left;
+    outline: none;
+    padding: 1.05rem 1.25rem;
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--nb-font-sans);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
 
-/* Categorías de Aprendizaje Extracurricular */
+.accordion i {
+    font-size: 1.35rem;
+    color: var(--nb-ink);
+}
+
+.accordion:hover {
+    background-color: var(--nb-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000000;
+}
+
+.accordion:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+}
+
+.accordion.active {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.accordion.active h2,
+.accordion.active i {
+    color: var(--nb-yellow);
+}
+
+.accordion::after {
+    content: '+';
+    font-family: var(--nb-font-mono);
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-left: auto;
+    color: inherit;
+}
+
+.accordion.active::after {
+    content: '−';
+    color: var(--nb-yellow);
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--nb-ink);
+    letter-spacing: -0.01em;
+}
+
+.panel {
+    max-height: 0;
+    overflow: hidden;
+    background-color: var(--nb-surface);
+    border-left: var(--nb-border);
+    border-right: var(--nb-border);
+    border-bottom: 0 solid #000000;
+    transition: max-height 0.25s ease-out;
+}
+
+.panel.show {
+    max-height: 8000px;
+    padding: 1.25rem;
+    border-bottom: var(--nb-border);
+    box-shadow: var(--nb-shadow-sm);
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   CATEGORÍAS Y TARJETAS DE CERTIFICADOS
+   ========================================================================== */
 .category-group {
-    margin-bottom: 1.5rem;
-    padding: 1rem 1.15rem;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #0f172a;
-    border-radius: 8px;
+    margin-bottom: 1.75rem;
+    padding: 1.25rem;
+    background-color: var(--nb-bg);
+    border: var(--nb-border-sm);
+    box-shadow: var(--nb-shadow-sm);
 }
 
 .category-group:last-child {
@@ -332,17 +285,148 @@ a:hover {
 }
 
 .category-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #cbd5e1;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #000000;
+    background-color: var(--nb-yellow);
+    border: 2px solid #000000;
+    box-shadow: var(--nb-shadow-xs);
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
-.category-title i {
-    color: #0d6efd;
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background-color: var(--nb-surface);
+    border: 2px solid #000000;
+    box-shadow: var(--nb-shadow-xs);
+    padding: 0.85rem 1rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+li:hover {
+    background-color: #FFFBEB;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px #000000;
+}
+
+li i {
+    font-size: 1.25rem;
+    min-width: 24px;
+    text-align: center;
+}
+
+/* Desactivar giro constante para precisión técnica y legibilidad */
+.fa-spin {
+    animation: none !important;
+}
+
+a {
+    color: #000000;
+    font-weight: 700;
+    text-decoration: none;
+    flex: 1;
+    line-height: 1.4;
+}
+
+a:hover {
+    color: var(--nb-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   RESPONSIVE (320px - 1920px+)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    .container {
+        padding: 1.25rem;
+        box-shadow: 5px 5px 0px #000000;
+    }
+
+    .profile-intro-card {
+        padding: 1.25rem;
+    }
+
+    .profile-name {
+        font-size: 1.45rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    .category-group {
+        padding: 0.9rem;
+    }
+
+    .category-title {
+        font-size: 0.92rem;
+        width: 100%;
+    }
+
+    li {
+        padding: 0.75rem;
+        font-size: 0.92rem;
+    }
+
+    .image-container {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.65rem 0.5rem;
+    }
+
+    .container {
+        padding: 0.9rem;
+        border-width: 2px;
+        box-shadow: 4px 4px 0px #000000;
+    }
+
+    .profile-name {
+        font-size: 1.25rem;
+    }
+
+    .role-badge {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.55rem;
+    }
+
+    .panel.show {
+        padding: 0.75rem;
+    }
+
+    li {
+        font-size: 0.86rem;
+        gap: 0.65rem;
+    }
+
+    .image-container {
+        width: 104px;
+        height: 104px;
+    }
 }
