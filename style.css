@@ -43,7 +43,8 @@ body {
 
 /* Contenedor Principal */
 .container {
-    max-width: 1040px;
+    width: 85%;
+    max-width: 1600px;
     margin: 0 auto;
     background: var(--nb-surface);
     border: var(--nb-border);
@@ -53,12 +54,12 @@ body {
 }
 
 /* ==========================================================================
-   JUMBOTRON / HERO AVATAR
+   JUMBOTRON / HERO AVATAR (Borde Río Escudo RD + Latido Suave)
    ========================================================================== */
 .jumbotron {
     width: 100%;
     padding: 2rem 1rem;
-    background-color: var(--nb-yellow);
+    background-color: transparent;
     border: var(--nb-border);
     box-shadow: var(--nb-shadow);
     display: flex;
@@ -68,8 +69,26 @@ body {
 }
 
 .image-container {
-    width: 148px;
-    height: 148px;
+    width: 170px;
+    height: 170px;
+    padding: 8px;
+    border-radius: 50%;
+    border: 3px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    background: linear-gradient(
+        135deg,
+        #002D62 0%,
+        #FFFFFF 20%,
+        #CE1126 40%,
+        #002D62 60%,
+        #FFFFFF 80%,
+        #CE1126 100%
+    );
+    background-size: 300% 300%;
+    animation: rdRiverFlow 4.5s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .img {
@@ -77,15 +96,40 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
-    border: 4px solid #000000;
-    box-shadow: 6px 6px 0px #000000;
-    background-color: var(--nb-surface);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 50%;
+    border: 3px solid #000000;
+    background-color: transparent;
+    animation: slowHeartbeat 3.4s ease-in-out infinite;
 }
 
-.img:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 9px 9px 0px #000000;
+@keyframes rdRiverFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes slowHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.045);
+    }
+    40% {
+        transform: scale(1);
+    }
+    55% {
+        transform: scale(1.035);
+    }
+    70% {
+        transform: scale(1);
+    }
 }
 
 /* ==========================================================================
@@ -360,6 +404,7 @@ a:hover {
     }
 
     .container {
+        width: 96%;
         padding: 1.25rem;
         box-shadow: 5px 5px 0px #000000;
     }
