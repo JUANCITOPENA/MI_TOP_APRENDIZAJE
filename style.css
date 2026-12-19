@@ -69,26 +69,39 @@ body {
 }
 
 .image-container {
-    width: 170px;
-    height: 170px;
+    position: relative;
+    width: 176px;
+    height: 176px;
     padding: 8px;
     border-radius: 50%;
-    border: 3px solid #000000;
-    box-shadow: 6px 6px 0px #000000;
-    background: linear-gradient(
-        135deg,
-        #002D62 0%,
-        #FFFFFF 20%,
-        #CE1126 40%,
-        #002D62 60%,
-        #FFFFFF 80%,
-        #CE1126 100%
-    );
-    background-size: 300% 300%;
-    animation: rdRiverFlow 4.5s linear infinite;
+    background: transparent;
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 6px 6px 0px #000000;
+}
+
+.image-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 8px;
+    background: conic-gradient(
+        from 0deg,
+        #002D62 0deg 100deg,
+        #FFFFFF 100deg 140deg,
+        #CE1126 140deg 240deg,
+        #FFFFFF 240deg 280deg,
+        #002D62 280deg 360deg
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rdRiverSpin 4s linear infinite;
+    pointer-events: none;
 }
 
 .img {
@@ -97,20 +110,17 @@ body {
     object-fit: cover;
     display: block;
     border-radius: 50%;
-    border: 3px solid #000000;
+    border: none;
     background-color: transparent;
     animation: slowHeartbeat 3.4s ease-in-out infinite;
 }
 
-@keyframes rdRiverFlow {
+@keyframes rdRiverSpin {
     0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
+        transform: rotate(0deg);
     }
     100% {
-        background-position: 0% 50%;
+        transform: rotate(360deg);
     }
 }
 
